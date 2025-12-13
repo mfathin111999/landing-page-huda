@@ -23,7 +23,7 @@
         @include('layouts.preloader')
 
         <div class="d-flex">
-            <nav class="sidebar d-flex flex-column flex-shrink-0 position-fixed collapsed">
+            <nav class="sidebar d-flex flex-column flex-shrink-0 position-fixed">
                 <button class="toggle-btn" onclick="toggleSidebar()">
                     <i class="fas fa-chevron-left"></i>
                 </button>
@@ -106,11 +106,13 @@
             function toggleSidebar() {
                 const sidebar = document.querySelector('.sidebar');
                 sidebar.classList.toggle('collapsed');
+                localStorage.setItem('sidebarCollapsed', true);
             }
 
             function closeSidebar() {
                 const sidebar = document.querySelector('.sidebar');
                 sidebar.classList.add('collapsed');
+                localStorage.setItem('sidebarCollapsed', false);
             }
 
             window.addEventListener('load', function() {

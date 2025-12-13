@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class LoginRequest extends FormRequest
 {
@@ -22,7 +23,17 @@ class LoginRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email' => 'required|email',
+            'email' => [
+                Rule::requiredIf(fn () => ! $this->filled('username')),
+                'string',
+                'email',
+                'max:255'
+            ],
+            'username' => [
+                Rule::requiredIf(fn () => ! $this->filled('email')),
+                'string',
+                'max:255'
+            ],
             'password' => 'required|string|min:8',
         ];
     }

@@ -17,7 +17,7 @@ class AuthController extends Controller
     {
         $request->validated();
 
-        $credentials = $request->only('email', 'password');
+        $credentials = $request->filled('email') ? $request->only('email', 'password') : $request->only('username', 'password');
 
         if (Auth::attempt($credentials, $request->remember)) {
 

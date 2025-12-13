@@ -24,7 +24,7 @@
                         @csrf
 
                         <div class="form-floating mb-3">
-                            <input class="form-control" id="floatingInput" name="email" type="text" placeholder="name@example.com">
+                            <input class="form-control" id="floatingInput" name="username" type="text" placeholder="name@example.com">
                             <label for="floatingInput">{{ __('trans.username') }}</label>
                         </div>
                         <div class="form-floating mb-3">
