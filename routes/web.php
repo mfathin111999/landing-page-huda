@@ -9,6 +9,7 @@ use App\Http\Controllers\V1\User\IncomeController;
 use App\Http\Controllers\V1\User\ProductController;
 use App\Http\Controllers\V1\User\GroupController;
 use App\Http\Controllers\V1\User\UserController;
+use App\Http\Controllers\V1\User\TransactionController;
 
 use App\Http\Controllers\V1\Admin\AdminStoreController;
 use App\Http\Controllers\V1\Admin\AdminOrderController;
@@ -37,6 +38,10 @@ Route::prefix('admin')->middleware(['auth', 'role:superadmin|owner|member'])->gr
     Route::resource('product', ProductController::class);
     Route::resource('group', GroupController::class);
     Route::resource('user', UserController::class);
+    Route::resource('transaction', TransactionController::class);
+    
+    Route::get('/transaction/report/stock-summary', [TransactionController::class, 'stockSummary'])->name('transaction.stock-summary');
+    Route::get('/transaction/report/low-stock', [TransactionController::class, 'lowStock'])->name('transaction.low-stock');
 });
 
 Route::prefix('admin')->middleware(['auth', 'role:superadmin'])->group(function () {

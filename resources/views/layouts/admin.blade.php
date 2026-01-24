@@ -38,13 +38,27 @@
                         <i class="fas fa-home me-3"></i>
                         <span class="hide-on-collapse">Dashboard</span>
                     </a>
-                    <a class="sidebar-link text-decoration-none p-3 {{ request()->routeIs('order.*') ? 'active' : '' }}" href="{{ route('order.upload') }}">
-                        <i class="fas fa-chart-bar me-3"></i>
-                        <span class="hide-on-collapse">Order</span>
-                    </a>
+
+                    <div class="dropdown">
+                        <a class="sidebar-link text-decoration-none p-3 dropdown-toggle {{ request()->routeIs('order.*') ? 'active' : '' }}" data-bs-toggle="dropdown" type="button" aria-expanded="false">
+                            <i class="fas fa-chart-bar me-3"></i>
+                            <span class="hide-on-collapse">Order</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Action</a></li>
+                            <li><a class="dropdown-item" href="#">Another action</a></li>
+                            <li><a class="dropdown-item" href="#">Something else here</a></li>
+                        </ul>
+                    </div>
+
+
                     <a class="sidebar-link text-decoration-none p-3 {{ request()->routeIs('income.*') ? 'active' : '' }}" href="{{ route('income.upload') }}">
                         <i class="fas fa-users me-3"></i>
                         <span class="hide-on-collapse">Income</span>
+                    </a>
+                    <a class="sidebar-link text-decoration-none p-3 {{ request()->routeIs('transaction.*') ? 'active' : '' }}" href="{{ route('transaction.index') }}">
+                        <i class="fas fa-money-bill-transfer me-3"></i>
+                        <span class="hide-on-collapse">Transaction</span>
                     </a>
                     <a class="sidebar-link text-decoration-none p-3 {{ request()->routeIs('product.*') ? 'active' : '' }}" href="{{ route('product.index') }}">
                         <i class="fas fa-box me-3"></i>
@@ -89,7 +103,7 @@
         </div>
 
         <div class="bg-warning py-2 mt-auto">
-            <p class="text-center">
+            <p class="text-center mb-0">
                 Copyright ©︎2018-{{ date('Y') }} カークリニックアキヤマ All Rights Reserved
             </p>
         </div>
@@ -103,17 +117,38 @@
         @yield('page-js')
 
         <script>
-            function toggleSidebar() {
+            function toggleSidebar(forceCollapse = false) {
+                console.log(forceCollapse);
+
                 const sidebar = document.querySelector('.sidebar');
-                sidebar.classList.toggle('collapsed');
-                localStorage.setItem('sidebarCollapsed', true);
+                if (!forceCollapse) {
+                    sidebar.classList.toggle('collapsed');
+                } else {
+                    sidebar.classList.add('expanded');
+                }
+
+                localStorage.setItem('sidebarCollapsed', sidebar.classList.contains('collapsed') ? 'collapsed' : 'expanded');
             }
 
             function closeSidebar() {
                 const sidebar = document.querySelector('.sidebar');
                 sidebar.classList.add('collapsed');
-                localStorage.setItem('sidebarCollapsed', false);
+                localStorage.setItem('sidebarCollapsed', 'collapsed');
             }
+
+            function checkSidebarState() {
+                const isCollapsed = localStorage.getItem('sidebarCollapsed');
+
+                if (isCollapsed === 'expanded') {
+                    toggleSidebar(true);
+                } else {
+                    closeSidebar();
+                }
+            }
+
+            document.addEventListener('DOMContentLoaded', function() {
+                checkSidebarState();
+            });
 
             window.addEventListener('load', function() {
                 let loader = document.querySelector('.loader-wrapper');

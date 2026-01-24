@@ -4,16 +4,18 @@ namespace App\Http\Controllers;
 
 use App\Data\DashboardRepository;
 use App\Data\StoreRepository;
+use App\Data\TransactionRepository;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
-    protected $repository, $storeRepository;
+    protected $repository, $storeRepository, $transactionRepository;
 
-    public function __construct(DashboardRepository $repository, StoreRepository $storeRepository)
+    public function __construct(DashboardRepository $repository, StoreRepository $storeRepository, TransactionRepository $transactionRepository)
     {
         $this->storeRepository = $storeRepository;
         $this->repository = $repository;
+        $this->transactionRepository = $transactionRepository;
     }
 
     /**
@@ -38,6 +40,10 @@ class DashboardController extends Controller
         $fee = number_format($fee, 0, ',', '.');
         $totalActualIncome = number_format($totalActualIncome, 0, ',', '.');
 
-        return view('dashboard', compact('totalOrders', 'totalIncome', 'totalSellItems', 'fee', 'stores', 'totalActualIncome'));
+        // Get low stock products
+        $storeId = $request->filled('store_id') ? $request->store_id : null;
+        $lowStockProducts = $this->transactionRepository->getLowStockProducts(10, $storeId);
+
+        return view('dashboard', compact('totalOrders', 'totalIncome', 'totalSellItems', 'fee', 'stores', 'totalActualIncome', 'lowStockProducts'));
     }
 }

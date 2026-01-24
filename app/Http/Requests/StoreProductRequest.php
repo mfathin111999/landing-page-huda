@@ -12,7 +12,11 @@ class StoreProductRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        $store = Store::whereHas('groups', function ($query) {
+        if ($this->user()->hasRole('superadmin')) {
+            return true;
+        }
+
+        $store = Store::whereHas('group', function ($query) {
             $query->where('groups.user_id', $this->user()->id);
         })->where('id', $this->store_id)->first();
         

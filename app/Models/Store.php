@@ -30,4 +30,9 @@ class Store extends Model
     {
         return $this->hasMany(Income::class);
     }
+
+    public function transactions()
+    {
+        return $this->hasMany(Transaction::class);
+    }
 }

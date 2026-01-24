@@ -16,8 +16,13 @@ return new class extends Migration
             $table->foreignId('store_id')->references('id')->on('stores')->onDelete('cascade');
             $table->foreignId('product_id')->references('id')->on('products')->onDelete('cascade');
             $table->enum('type', ['in', 'out']);
-            $table->string('note', 128)->nullable();
+            $table->unsignedInteger('quantity')->default(0);
+            $table->string('note', 255)->nullable();
+            $table->string('reference_type', 64)->nullable();
+            $table->unsignedBigInteger('reference_id')->nullable();
             $table->timestamps();
+
+            $table->index(['reference_type', 'reference_id']);
         });
     }
 
